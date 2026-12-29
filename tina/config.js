@@ -1,6 +1,10 @@
 import { defineConfig } from "tinacms";
 
+// On Cloudflare Pages, build against the branch being deployed. Without this a
+// branch preview is checked against main's schema on TinaCloud, and fails
+// whenever the branch changes the schema or the TinaCMS version.
 const branch =
+  process.env.CF_PAGES_BRANCH ||
   process.env.GITHUB_BRANCH ||
   process.env.VERCEL_GIT_COMMIT_REF ||
   process.env.HEAD ||

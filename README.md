@@ -23,6 +23,8 @@ Editing is **visual (WYSIWYG)**: opening a page in the admin shows the real site
 
 ## Local development
 
+Needs Node.js 22 or 24 (the TinaCMS command line refuses older versions; `.node-version` pins 22 for Cloudflare Pages).
+
 ```bash
 npm install
 npm run dev
